@@ -2,6 +2,7 @@ import Link from "next/link";
 import { auth, signIn, signOut } from "../auth";
 import { db } from "../lib/db";
 import { createNote } from "./actions";
+import Editor from "./editor";
 
 type Note = { id: string; title: string; body: string; version: number };
 
@@ -32,7 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
       <form action={async () => { "use server"; await signOut({ redirectTo: "/" }); }}><button>ログアウト</button></form>
     </aside>
     <main>
-      {selected ? <section><h2>{selected.title || "無題"}</h2><pre>{selected.body}</pre></section>
+      {selected ? <Editor key={owner + ":" + selected.id} owner={owner} note={selected} />
         : <p>{note ? "ノートが見つかりません。" : "「新規ノート」から書き始めましょう。"}</p>}
     </main>
   </div>;
