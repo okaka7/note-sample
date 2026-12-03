@@ -45,6 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 ## 開発・動作確認
 
 - [現在の仕様とブラウザでの確認手順](docs/spec.md)
+- [AIノートの初期版仕様と合格条件](docs/ai-note-spec.md)
 - [開発方針・採用する技術構成・コスト方針](docs/development-policy.md)
 - [Codex向けの作業案内](AGENTS.md)
 
