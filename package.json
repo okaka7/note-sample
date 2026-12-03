@@ -1,0 +1,33 @@
+{
+  "name": "note-sample",
+  "version": "1.0.0",
+  "description": "AI駆動開発とハーネスエンジニアリングを試すための、シンプルなノートアプリです。",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/okaka7/note-sample.git"
+  },
+  "bugs": {
+    "url": "https://github.com/okaka7/note-sample/issues"
+  },
+  "homepage": "https://github.com/okaka7/note-sample#readme",
+  "private": true,
+  "dependencies": {
+    "next": "^16.5.0",
+    "next-auth": "^5.0.0-beta.32",
+    "postgres": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}
