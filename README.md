@@ -37,6 +37,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 ## 開発・動作確認
 
 - [現在の仕様とブラウザでの確認手順](docs/spec.md)
+- [開発方針・技術候補・コスト方針](docs/development-policy.md)
 - [Codex向けの作業案内](AGENTS.md)
 
 動作確認は専用のブラウザプロファイルなど、普段使うノートに影響しない環境で行ってください。
