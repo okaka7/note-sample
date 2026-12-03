@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { auth, signIn, signOut } from "../auth";
 import { db } from "../lib/db";
+import { createNote } from "./actions";
 
 type Note = { id: string; title: string; body: string; version: number };
 
@@ -25,13 +26,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
   return <div className="workspace">
     <aside>
       <h1>ノート</h1>
+      <form action={createNote}><button>＋ 新規ノート</button></form>
       <nav aria-label="ノート一覧">{notes.map(item => <Link key={item.id} href={"/?note=" + item.id}
         aria-current={item.id === selected?.id ? "page" : undefined}>{item.title.trim() || "無題"}</Link>)}</nav>
       <form action={async () => { "use server"; await signOut({ redirectTo: "/" }); }}><button>ログアウト</button></form>
     </aside>
     <main>
       {selected ? <section><h2>{selected.title || "無題"}</h2><pre>{selected.body}</pre></section>
-        : <p>{note ? "ノートが見つかりません。" : "ノートはまだありません。"}</p>}
+        : <p>{note ? "ノートが見つかりません。" : "「新規ノート」から書き始めましょう。"}</p>}
     </main>
   </div>;
 }
